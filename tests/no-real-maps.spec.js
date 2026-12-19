@@ -160,7 +160,6 @@ async function ask(page, href) {
     } catch (e) { return { threw: true }; }
   }, href);
 }
-const cors = { 'access-control-allow-origin': '*' };
 
 test('a page whose test chose nothing gets a blank tile and "nothing found", and the guard stays quiet', async ({ page, mapLeaks }) => {
   await page.goto('about:blank');
@@ -183,7 +182,7 @@ test('a page whose test chose nothing gets a blank tile and "nothing found", and
 });
 
 test('a stub the test chose answers, and wins over the default', async ({ page, mapLeaks }) => {
-  await page.route((u) => u.hostname === 'services.arcgisonline.com', (route) => route.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: '{"chosen":true}' }));
+  await page.route((u) => u.hostname === 'services.arcgisonline.com', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"chosen":true}' }));
   await page.goto('about:blank');
   expect(await ask(page, TILE_ESRI)).toEqual({ status: 200, type: 'application/json', length: 15, text: '{"chosen":true}' });
   expect((await ask(page, TILE_MOA)).length).toBe(68); // a service the test did not route still gets the default

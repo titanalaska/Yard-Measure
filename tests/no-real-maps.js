@@ -57,9 +57,10 @@ const BLANK_PNG = Buffer.from(
 // An ArcGIS address lookup that found nothing: the shape both geocoders answer in (findAddressCandidates).
 const NO_CANDIDATES = '{"candidates":[]}';
 
-// The CORS header the real servers send. Without it a file:// page could not read the answer, and a
-// snapshot drawn over the map could not be read back off its canvas.
-const CORS = { 'Access-Control-Allow-Origin': '*' };
+// No CORS header on either answer, on purpose: Chromium does not hold a route-fulfilled answer to CORS
+// (a probe 12/18/26 read one from about:blank and from file:// with none), and MapLibre draws a tile
+// from a fetched blob, which never taints the canvas a snapshot reads back. A hand mutation that
+// dropped the header turned nothing red, so it was dead weight.
 
 // The default every context starts with: a map-service request is ANSWERED at once, blank, the same way
 // every run. Not refused: a probe on 12/18/26 showed the real servers answer a file:// page (200, CORS
@@ -76,9 +77,9 @@ const CORS = { 'Access-Control-Allow-Origin': '*' };
 async function stubMaps(context) {
   await context.route((u) => isBlocked(u.href), (route) => {
     if (/\/findAddressCandidates$/.test(new URL(route.request().url()).pathname)) {
-      return route.fulfill({ status: 200, headers: CORS, contentType: 'application/json', body: NO_CANDIDATES });
+      return route.fulfill({ status: 200, contentType: 'application/json', body: NO_CANDIDATES });
     }
-    return route.fulfill({ status: 200, headers: CORS, contentType: 'image/png', body: BLANK_PNG });
+    return route.fulfill({ status: 200, contentType: 'image/png', body: BLANK_PNG });
   });
 }
 
