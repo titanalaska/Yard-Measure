@@ -7,7 +7,7 @@
 // ratio that holds no matter what R is. Once those pass, everything after them
 // is a real test of the area arithmetic.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./no-real-maps.js');
 const { ORIGIN, DEG, pin, rect, lShape, loadApp, closeTo } = require('./helpers');
 
 test.beforeEach(async ({ page }) => { await loadApp(page); });
