@@ -10,7 +10,9 @@ const { test, expect } = require('./no-real-maps.js');
 const { loadApp, rect } = require('./helpers');
 
 // Three drawn zones in snow season, zone 1 selected. Zone 2 is a line so W
-// has a width box to land in.
+// has a width box to land in. Location was answered "no", so since 11/23/26
+// (PR #9) Tap to add is ON when these tests start: with no GPS, map taps are
+// the only way left to place corners, and the app arms them itself.
 async function threeZones(page) {
   await page.addInitScript(() => {
     localStorage.setItem('yardMeasureLocationConsent', 'no');
@@ -59,11 +61,12 @@ test('holding N down makes one zone, not one per key repeat', async ({ page }) =
 
 test('a letter typed into the address search stays a letter', async ({ page }) => {
   await threeZones(page);
+  expect(await page.evaluate(() => state.tapMode)).toBe(true);   // on at the start (see threeZones)
   await page.click('#map-search-input');
   await page.keyboard.type('nat');
   await expect(page.locator('#map-search-input')).toHaveValue('nat');
-  expect((await zones(page)).length).toBe(3);
-  expect(await page.evaluate(() => state.tapMode)).toBeFalsy();
+  expect((await zones(page)).length).toBe(3);                   // N made no zone
+  expect(await page.evaluate(() => state.tapMode)).toBe(true);   // still on: A never flipped it
 });
 
 test('Ctrl and Alt combinations are left to the browser', async ({ page }) => {
@@ -118,10 +121,12 @@ test('] and [ walk the selection through the zones, wrapping at the ends', async
 
 test('A switches between adding corners and moving the map', async ({ page }) => {
   await threeZones(page);
-  await page.keyboard.press('a');
+  // On at the start (see threeZones), so one press turns it off and a second puts it back.
   expect(await page.evaluate(() => state.tapMode)).toBe(true);
   await page.keyboard.press('a');
   expect(await page.evaluate(() => state.tapMode)).toBe(false);
+  await page.keyboard.press('a');
+  expect(await page.evaluate(() => state.tapMode)).toBe(true);
 });
 
 test('M opens the full-screen map and Esc still closes it', async ({ page }) => {
