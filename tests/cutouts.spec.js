@@ -8,7 +8,7 @@
 // Every expected number here is worked out on paper from the rectangles in the
 // test. The zone is always 100 x 100 ft = 10,000 sq ft.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./no-real-maps.js');
 const { rect, lShape, loadApp, withZones, closeTo } = require('./helpers');
 
 const ZONE = rect(0, 0, 100, 100); // 10,000 sq ft of lawn

@@ -7,7 +7,7 @@
 // ways a translation fails quietly -- a dialog that stays English, a phrase
 // that bites into a longer one, a language that is not remembered.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./no-real-maps.js');
 const { loadApp, rect } = require('./helpers');
 
 async function spanishFirst(page) {

@@ -11,7 +11,7 @@
 // of it -- they are the relationships it proved, checked against shapes small
 // enough to work out on paper.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./no-real-maps.js');
 const { rect, loadApp, withZones, closeTo } = require('./helpers');
 
 test.beforeEach(async ({ page }) => { await loadApp(page); });

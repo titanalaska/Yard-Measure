@@ -14,7 +14,7 @@
 // touched. Every expected count is worked out in the comments.
 
 const path = require('path');
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./no-real-maps.js');
 const { loadApp } = require('./helpers');
 
 // Normally the page next door. BOOTPRINT_EXPORT points these tests at a

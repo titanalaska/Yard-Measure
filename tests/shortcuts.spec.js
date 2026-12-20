@@ -6,7 +6,7 @@
 // matter as much as the keys: a letter typed into the search or a zone name
 // must stay a letter, and holding N down must not stack up empty zones.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./no-real-maps.js');
 const { loadApp, rect } = require('./helpers');
 
 // Three drawn zones in snow season, zone 1 selected. Zone 2 is a line so W

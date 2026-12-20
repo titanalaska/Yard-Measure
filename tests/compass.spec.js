@@ -10,7 +10,7 @@
 // the top. The direction is read off the transform the browser actually
 // applies, so it holds whatever CSS produced it.
 
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./no-real-maps.js');
 const { loadApp, rect } = require('./helpers');
 
 async function openMap(page) {
